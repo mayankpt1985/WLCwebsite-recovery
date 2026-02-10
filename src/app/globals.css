@@ -1,26 +1,194 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --font-sans: var(--font-nunito-sans);
+  --font-serif: var(--font-playfair-display);
 
-@theme inline {
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+
+    to {
+      height: 0;
+    }
+  }
+
+  --tracking-luxury: 0.2em;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer utilities {
+  .tracking-luxury {
+    letter-spacing: 0.2em;
+  }
+
+  .bg-wlc-radial {
+    background: radial-gradient(79.56% 79.56% at 50% 50%, #a20d28, #7d0a1f 56.71%, #3c050f);
+  }
+
+  .text-gold-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(82.43deg, #e9c971 8.48%, #a88a40 83.46%);
+  }
+
+  /* Gold Line Separator Pattern */
+  .gold-line-header {
+    @apply relative w-fit mx-auto text-center font-bold tracking-luxury;
+  }
+
+  .gold-line-header::before {
+    content: "";
+    @apply absolute top-1/2 -left-[100%] w-[90%] h-[1px] bg-[#e9c971] origin-right scale-x-50;
+  }
+
+  .gold-line-header::after {
+    content: "";
+    @apply absolute top-1/2 -right-[100%] w-[90%] h-[1px] bg-[#e9c971] origin-left scale-x-50;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/*
+  WLC Premium Brand Palette
+  Primary: Crimson Red (#a20d28)
+  Secondary: Gold/Beige (#e9c971)
+  Background: Dark Charcoal (#1e1d1d)
+*/
+:root {
+  /* Default to Dark Mode aesthetics as per WLC brand */
+  --background: #1e1d1d;
+  --foreground: #ffffff;
+
+  --card: #2a2a2a;
+  /* Slightly lighter than bg */
+  --card-foreground: #ffffff;
+
+  --popover: #1e1d1d;
+  --popover-foreground: #ffffff;
+
+  /* Crimson Red */
+  --primary: #a20d28;
+  --primary-foreground: #ffffff;
+
+  /* Gold/Beige */
+  --secondary: #e9c971;
+  --secondary-foreground: #1e1d1d;
+
+  --muted: #2a2a2a;
+  --muted-foreground: #a1a1aa;
+
+  --accent: #2a2a2a;
+  --accent-foreground: #ffffff;
+
+  --destructive: 0 84.2% 60.2%;
+  /* Standard Red */
+  --destructive-foreground: 210 40% 98%;
+
+  --border: #3f3f46;
+  --input: #3f3f46;
+  --ring: #a20d28;
+
+  --radius: 0.5rem;
+}
+
+/* 
+   Explicit light mode override if needed, 
+   but WLC seems primarily dark/premium 
+*/
+@media (prefers-color-scheme: light) {
+  /* Keeping dark/premium as default identity even in light mode preference for now 
+     to match the strong "Dark" brand identity analyzed. 
+     Uncomment below to enable standard white mode.
+  */
+  /*
+  :root {
+    --background: #ffffff;
+    --foreground: #1e1d1d;
+    ...
+  }
+  */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
+  }
+}
+
+/* LENIS SMOOTH SCROLL RESET - MANDATORY FOR "HEAVY" FEEL */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
 }

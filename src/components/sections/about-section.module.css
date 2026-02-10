@@ -1,0 +1,121 @@
+/* Clone Protocol: #home_sec2 */
+
+.section {
+    margin-top: 7.5em;
+    position: relative;
+    z-index: 1;
+}
+
+.wrapper {
+    display: flex;
+    gap: 1em;
+    align-items: flex-end;
+}
+
+.leftHeading {
+    width: 100%;
+    /* width: -webkit-fill-available; */
+    /* width: stretch; */
+}
+
+/* Typography for Heading */
+.headingText {
+    color: var(--primary);
+    /* #a20d28 */
+    font-family: var(--font-playfair-display), serif;
+    font-size: 3.5em;
+    /* Estimated, wasn't in snippet but standard for this section */
+    line-height: normal;
+    font-weight: 400;
+}
+
+.rightDesc {
+    padding-left: 1.8182em;
+    border-left: 1px solid var(--secondary);
+    /* #e9c971 */
+    position: relative;
+    padding-bottom: .364em;
+    width: 44.125em;
+}
+
+.descText {
+    font-family: var(--font-nunito-sans), sans-serif;
+    color: #fff;
+    /* Assuming white text on dark bg */
+    font-size: 1.125em;
+    line-height: 1.6;
+}
+
+/* Stats Section */
+.statsWrapper {
+    margin-top: 5.125em;
+}
+
+.statsRow {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2em;
+}
+
+.statItem {
+    display: flex;
+    flex-direction: column;
+}
+
+.statNumberWrapper {
+    display: flex;
+    align-items: center;
+}
+
+.statNumber {
+    color: var(--primary);
+    /* #a20d28 */
+    font-family: var(--font-playfair-display), serif;
+    font-size: 9.375em;
+    font-style: normal;
+    font-weight: 400;
+    line-height: .507em;
+    margin-bottom: .5em;
+}
+
+.statNumberSmall {
+    color: var(--primary);
+    font-family: var(--font-playfair-display), serif;
+    font-size: 6.25em;
+}
+
+.statDesc {
+    border-left: 1px solid var(--secondary);
+    /* #e9c971 */
+    padding-left: 1.818em;
+    color: #fff;
+    font-family: var(--font-nunito-sans), sans-serif;
+    font-size: 1em;
+}
+
+@media (max-width: 767px) {
+    .section {
+        margin-top: 5.2em;
+    }
+
+    .wrapper {
+        flex-direction: column;
+        gap: 2.4em;
+    }
+
+    .rightDesc {
+        padding-left: .875em;
+        padding-bottom: 0;
+        width: fit-content;
+    }
+
+    .statsWrapper {
+        margin-top: 3em;
+    }
+
+    .statNumber {
+        font-size: 8em;
+        line-height: .75em;
+    }
+}

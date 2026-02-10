@@ -1,0 +1,144 @@
+/* Clone Protocol: Raw Legacy CSS Port */
+
+.topBanner {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.videoPlayer {
+    position: absolute;
+    pointer-events: none;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* Video Player - Exact Positioning */
+.videoPlayer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    z-index: 0;
+}
+
+@keyframes kenBurnsWrapper {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.15);
+    }
+}
+
+.overlay {
+    content: "";
+    position: absolute;
+    background-color: #000;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: .7;
+    /* EXACT MATCH */
+    z-index: 1;
+}
+
+/* ... existing container/content styles ... */
+
+.mainHeading {
+    color: #fff;
+    font-family: var(--font-playfair-display), serif;
+    font-size: 4.5em;
+    line-height: 1.1389em;
+    font-weight: 400;
+    margin-bottom: 0.2em;
+}
+
+/* ... existing styles ... */
+
+/* Button 1: The Circle Join - Exact Match */
+.commonCta {
+    text-transform: uppercase;
+    width: fit-content;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-family: var(--font-nunito-sans), sans-serif;
+    font-size: 1.125em;
+    line-height: 1.5556em;
+    font-weight: 700;
+    letter-spacing: .2em;
+    padding: 1.3333em 1.6667em;
+    background-color: #a20d28;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.commonCta:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: 15px;
+    background-color: #e9c971;
+    /* Using Gold instead of orange for better brand alignment, or back to orange if strict */
+    transform: scaleX(.8) scaleY(0);
+    transition: transform .3s ease;
+    transform-origin: bottom;
+    z-index: -1;
+}
+
+.commonCta:hover:after {
+    transform: scaleX(1) scaleY(1);
+}
+
+.videoCta:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* Responsive Matches */
+@media (max-width: 992px) {
+    .content {
+        width: 80%;
+    }
+}
+
+@media (max-width: 600px) {
+    .content {
+        width: 100%;
+        padding: 0 20px;
+    }
+
+    .mainHeading {
+        font-size: 2.8em;
+        line-height: 1.4286em;
+    }
+
+    .mainDesc {
+        font-size: 1.2em;
+        margin: 1em 0 0;
+    }
+
+    .ctaWrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+}

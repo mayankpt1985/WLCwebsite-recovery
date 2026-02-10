@@ -1,0 +1,117 @@
+/* Extracted from index-CVFF4D0G.css #infoSection */
+.infoSection {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.left {
+    flex: .9;
+    align-self: center;
+    flex: .9 1 0;
+    min-width: 0;
+}
+
+.section_desc {
+    width: 92%;
+    margin: 2.7273em 0 0;
+    padding-left: 2.25em;
+    border-left: 1px solid #e9c971;
+    font-family: Nunito Sans, sans-serif;
+    color: #1e1d1d;
+    font-size: 1.125em;
+    line-height: 1.6em;
+}
+
+.btn_wrapper {
+    margin: 2.7273em 0 0;
+}
+
+.right {
+    flex: 1.1;
+    position: relative;
+}
+
+/* The "Curtain" Effect */
+.curtain {
+    position: absolute;
+    background-color: #fff;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: scaleX(1);
+    /* Animation will be handled by Framer Motion, but CSS needs to match */
+}
+
+.rightTransform {
+    transform-origin: right;
+}
+
+.leftTransform {
+    transform-origin: left;
+}
+
+/* The "Arrow" Decoration */
+.arrow {
+    position: absolute;
+    top: -32px;
+    right: -63px;
+    z-index: -1;
+}
+
+.img_wrapper {
+    width: 100%;
+    border-radius: .625em;
+    overflow: hidden;
+    position: relative;
+}
+
+.img_wrapper img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+@media (max-width: 992px) {
+    .infoSection {
+        gap: 3.2em;
+    }
+
+    .left {
+        width: 100%;
+    }
+
+    .section_desc {
+        width: 85%;
+    }
+
+    /* Dynamic column modifications handling */
+    .column {
+        flex-direction: column !important;
+    }
+
+    .columnReverse {
+        flex-direction: column-reverse !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .infoSection {
+        gap: 0;
+    }
+
+    .section_desc {
+        width: 100%;
+        margin: 1.5em 0 0;
+        padding-left: 1em;
+    }
+
+    .arrow {
+        top: -16px;
+        right: -32px;
+        width: 12.4em;
+    }
+}

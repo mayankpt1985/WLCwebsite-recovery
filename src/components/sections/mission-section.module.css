@@ -1,0 +1,107 @@
+/* Clone Protocol: #home_sec4 */
+
+.section {
+    margin-top: 7.5em;
+    position: relative;
+    z-index: 0;
+    /* Height not specified in CSS, usually depends on content or bg image */
+    min-height: 60vh;
+    overflow: hidden;
+}
+
+.bgImageWrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.bgImageWrapper:before {
+    z-index: 1;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    content: "";
+    height: 100%;
+    width: 100%;
+    background: #1e1d1d;
+    opacity: 0.9;
+    /* EXACT MATCH 90% */
+}
+
+.bgImage {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Changed from contain to cover for better responsive bg */
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.contentWrapper {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 80%;
+}
+
+.sectionTitle {
+    color: #fff;
+    margin-bottom: .9375em;
+    font-family: var(--font-playfair-display), serif;
+    font-size: 3em;
+    /* Estimated */
+}
+
+.sectionDesc {
+    width: 70%;
+    color: #fff;
+    margin-bottom: 2.7273em;
+    font-family: var(--font-nunito-sans), sans-serif;
+    font-size: 1.125em;
+    line-height: 1.6;
+}
+
+@media (max-width: 992px) {
+    .sectionDesc {
+        width: 100%;
+    }
+}
+
+@media (max-width: 767px) {
+    .section {
+        margin-top: 5.2em;
+    }
+
+    .contentWrapper {
+        width: 100%;
+    }
+
+    .sectionTitle {
+        margin-bottom: .5714em;
+    }
+
+    .sectionDesc {
+        margin-bottom: 1.5em;
+    }
+}
